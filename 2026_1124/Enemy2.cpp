@@ -4,7 +4,7 @@
 
 using namespace std;
 
-Enemy2::Enemy2(const string& name):name(name),hp(100)
+Enemy2::Enemy2(const string& name):name(name)
 {
 	cout << name << "が生成されました\n";
 }
@@ -27,7 +27,7 @@ void Enemy2::TakeDamage(int damage)
 		hp = 0;
 	}
 	cout << name << "は" << damage << "のダメージを受けました\n";
-	cout << "残り" << hp << "です\n";
+	cout << "残りHPは" << hp << "です\n";
 }
 
 void Enemy2::ShowStatus()const
