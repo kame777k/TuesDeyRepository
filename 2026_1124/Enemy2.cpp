@@ -1,5 +1,6 @@
 #include "Enemy2.h"
 #include<iostream>
+#include<string>
 
 using namespace std;
 
@@ -13,7 +14,7 @@ Enemy2::~Enemy2()
 	cout << name << "‚ª”jŠü‚³‚ê‚Ü‚µ‚½\n";
 }
 
-bool Enemy2::IsAlive()
+bool Enemy2::IsAlive()const
 {
 	return hp > 0;
 }

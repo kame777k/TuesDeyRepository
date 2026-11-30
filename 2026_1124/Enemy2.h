@@ -11,6 +11,6 @@ public:
 	~Enemy2();
 	void ShowStatus()const;
 	void TakeDamage(int damage);
-	bool IsAlive();
+	bool IsAlive()const;
 };
 
