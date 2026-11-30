@@ -1,37 +1,52 @@
 #include "EnemyManager.h"
 #include<iostream>
+#include<memory>
 #include<string>
+#include<vector>
+#include<limits>
 
 using namespace std;
 
-void EnemyManager::Generate(int num)
+void EnemyManager::Generate(const int& num)
 {
 	cout << num <<"‘Ì‚Ì“G‚Ì–¼‘O‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢\n";
 	for (int i = 0; i < num; i++)
 	{
-		enemis.push_back(make_unique<Enemy2>(NameInput));
+		cout << i << "‘Ì–Ú\n";
+		enemies.push_back(make_unique<Enemy2>(NameInput()));
 	}
-
-
 }
 
 void EnemyManager::Draw()const
 {
-
+	for (const auto& enemy : enemies)
+	{
+		enemy->ShowStatus();
+	}
+}
+void EnemyManager::Target(const int& num)
+{
+	enemies[num]->TakeDamage(50);
 }
 
-void EnemyManager::Selection(int num)
-{
 
+
+void EnemyManager::Delete(const int& num)
+{
+	if (!enemies[num]->IsAlive())
+	{
+		enemies.erase(enemies.begin() + num);
+	}
 }
 
-void EnemyManager::Delete()
+bool EnemyManager::Exist()const
 {
+	return !enemies.empty();
 }
 
-bool EnemyManager::Exist()
+int EnemyManager::GetEnemyNum() const
 {
-
+	return static_cast<int>(enemies.size());
 }
 
 string EnemyManager::NameInput()

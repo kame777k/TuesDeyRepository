@@ -3,21 +3,26 @@
 #include<memory>
 #include"Enemy2.h"
 #include<string>
+
+
+
 class EnemyManager
 {
 public:
 	//¶¬
-	void Generate(int num);
-	//‘I‘ğ
-	void Selection(int num);
+	void Generate(const int& num);
 	//•`‰æ
 	void Draw()const;
+	//UŒ‚
+	void Target(const int& num);
 	//íœ
-	void Delete();
+	void Delete(const int& num);
 	//“G‚ª‘¶İ‚µ‚Ä‚¢‚é‚©
-	bool Exist();
+	bool Exist()const;
+	//‰½‘Ì‘¶İ‚µ‚Ä‚¢‚é‚©
+	int GetEnemyNum()const;
 private:
-	string NameInput();
-	std::vector<std::unique_ptr<Enemy2>> enemis;
+	std::string NameInput();
+	std::vector<std::unique_ptr<Enemy2>> enemies;
 };
 

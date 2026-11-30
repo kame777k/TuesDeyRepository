@@ -3,11 +3,11 @@
 class Enemy2
 {
 private:
-	int hp;
+	int hp = 100;
 	std::string name;
 
 public:
-	Enemy2(const string& name);
+	Enemy2(const std::string& name);
 	~Enemy2();
 	void ShowStatus()const;
 	void TakeDamage(int damage);
