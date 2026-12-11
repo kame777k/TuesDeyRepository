@@ -6,17 +6,23 @@ class EnemyManager
 {
 public:
 	//¶¬
-	void Generate();
+	void CreateEnemy();
+	//XV
+	void Update();
 	//•`‰æ
 	void Draw()const;
-	//UŒ‚
-	void Target();
-	//íœ
-	void Delete();
+	//ƒ^[ƒQƒbƒg‚³‚ê‚½“G‚ª‘¶İ‚·‚é‚©
+	bool IsValidTarget(int target)const;
+
+	std::shared_ptr<Enemy> GetTarget(int target)const;
+
+
 	//“G‚ª‘¶İ‚µ‚Ä‚¢‚é‚©
 	bool Exist()const;
 
 private:
 	std::vector<std::shared_ptr<Enemy>>enemies;
+
+
 };
 
