@@ -1,6 +1,18 @@
 #pragma once
-//山札
+#include<vector>
+#include<memory>
+#include"Card.h"
 class Deck
 {
+private:
+	std::vector<std::unique_ptr<Card>> cards;
+public:
+	/// <summary>
+	/// デッキ作成
+	/// </summary>
+	void CreateDeck();
+
+	std::unique_ptr<Card> DrawCard();
+	int GetCardCount()const;
 };
 
