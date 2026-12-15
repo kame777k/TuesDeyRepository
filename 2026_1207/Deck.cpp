@@ -63,8 +63,8 @@ std::unique_ptr<Card> Deck::DrawCard()
         return nullptr;
     }
 
-    auto card = std::move(cards.back());
-    cards.pop_back();
+    auto card = std::move(cards.back());//最後の要素のリソースを移動
+    cards.pop_back();//最後の要素を一つ削除
     return card;
 }
 

@@ -5,6 +5,7 @@
 #include<iostream>
 #include<utility>
 
+
 void Player::AddCard(std::unique_ptr<Card> card)
 {
 	if (card == nullptr)
@@ -12,12 +13,12 @@ void Player::AddCard(std::unique_ptr<Card> card)
 		return;
 	}
 
-	hands.push_back(std::move(card));
+	hands.push_back(std::move(card));//リソースを移動させ、後ろに追加
 }
 
 void Player::DisplayCards() const
 {
-	std::cout << "プレイヤーの手札:" << std::endl;
+	std::cout << GetDisplayName() << std::endl;
 
 	for (const auto& card : hands)
 	{

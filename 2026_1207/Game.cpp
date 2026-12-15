@@ -87,6 +87,7 @@ void Game::DealerTurn()
 		std::cout << "ディーラーがカードを引きました。" << std::endl;
 		dealer.DisplayCards();
 	}
+	std::cout << "カードを引くことをやめます。\n";
 }
 
 void Game::Juge()
